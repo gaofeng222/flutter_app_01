@@ -60,6 +60,9 @@ class _MyHomePageState extends State<MyHomePage> {
                 ElevatedButton(
                   onPressed: () {
                     print('button pressed!');
+                    setState(() {
+                      _counter < 10 ? _counter++ : '10';
+                    });
                   },
                   child: Text('购买'),
                 ),
@@ -69,6 +72,22 @@ class _MyHomePageState extends State<MyHomePage> {
             Text('每人限购10件'),
           ],
         ),
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+         items: [
+           BottomNavigationBarItem(
+             icon: Icon(Icons.home),
+             label: '首页',
+           ),
+           BottomNavigationBarItem(
+             icon: Icon(Icons.shopping_cart),
+             label: '购物车',
+           ),
+           BottomNavigationBarItem(
+             icon: Icon(Icons.ac_unit_rounded),
+             label: '订单',
+           ),
+         ],
       ),
     );
   }
