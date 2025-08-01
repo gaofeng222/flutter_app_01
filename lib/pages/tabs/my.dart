@@ -12,7 +12,7 @@ class _UserCerterPageState extends State<UserCerterPage> {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.red
+        // color: Colors.red
       ),
       child: Center(
         child: Column(
