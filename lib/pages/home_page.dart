@@ -7,6 +7,7 @@ import 'package:flutter_app_01/pages/tabs/shop-cart.dart';
 
 
 
+
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -34,19 +35,21 @@ class _HomePageState extends State<HomePage> {
 
 
 final Map<String, Widget > _tabsIcon = {
-  HomepPage.title: HomepPage(),
+  HomeMainPage.title: HomeMainPage(),
   MessagePage.title: MessagePage(),
   PublishPage.title: PublishPage(),
   ShopCartPage.title: ShopCartPage(),
   UserCerterPage.title: UserCerterPage(),
 };
- 
+
+
   _handleChnageTab(int value) {
     setState(() {
       _currentTabIndex = value;
     });
     print(_tabsIcon.keys.toList()[value]);
   }
+  
   @override
   Widget build(BuildContext context) {
     return  Scaffold(
