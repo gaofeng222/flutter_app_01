@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_app_01/pages/mock/Album.dart';
+import 'package:flutter_app_01/store/index.dart';
 import 'package:flutter_app_01/utils/request.dart';
+import 'package:get/get.dart';
 
 class UserCerterPage extends StatefulWidget {
   const UserCerterPage({super.key});
@@ -25,7 +27,7 @@ class _UserCerterPageState extends State<UserCerterPage> {
   }
 
 
-  int _counter = 0;
+  final CounterController c = Get.find();
 
 
   @override
@@ -64,10 +66,13 @@ class _UserCerterPageState extends State<UserCerterPage> {
           ),
           ListTile(
             leading: Icon(Icons.exit_to_app),
-            title: Text(_counter.toString()),
+            title: Obx(() => Text("Clicks: ${c.count}")),
+            onTap: () {
+              c.resetCount();
+            },
           ),
         ],
-      )
+      ),
     );
   }
 }

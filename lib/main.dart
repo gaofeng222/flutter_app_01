@@ -5,6 +5,7 @@ import 'package:flutter_app_01/pages/home_page.dart';
 import 'package:flutter_app_01/pages/msg_detail_page.dart';
 import 'package:flutter_app_01/pages/tabs/message.dart';
 import 'package:flutter_app_01/pages/tdDesignPage.dart';
+import 'package:get/get.dart';
 
 final Map routes = {
   '/': (context) => const HomePage(),
@@ -19,7 +20,7 @@ class MyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return GetMaterialApp(
       // debugShowCheckedModeBanner:false,
       theme: ThemeData(
         appBarTheme: const AppBarTheme(
