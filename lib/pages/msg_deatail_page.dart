@@ -1,26 +1,62 @@
 import 'package:flutter/material.dart';
 
 
-
-class MessageDetailPage extends StatelessWidget {
-  const MessageDetailPage({super.key,required this.id});
-  final String id; 
-
+class MessageDetailPage extends StatefulWidget {
+  final Map arguments;
   // final Map arguments;
-  // MessageDetailPage({super.key, required this.arguments});
+  const MessageDetailPage({super.key, required this.arguments});
 
   @override
+  State<MessageDetailPage> createState() => _MessageDetailPageState();
+}
+
+class _MessageDetailPageState extends State<MessageDetailPage> {
+  @override
   Widget build(BuildContext context) {
-    return  Scaffold(
-      appBar: AppBar(
-        title: Text('消息详情'),
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white
       ),
-      body: Center(
+      child:  Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text('消息详情 id: $id'),
+            Text('消息详情id: ${widget.arguments["id"]}',style: TextStyle(fontSize: 20.0),),
             ElevatedButton(onPressed: (){
+              Navigator.pop(context);
+            }, child: Text('返回上一页'))
+          ]
+        )  
+      ),
+    );
+  }
+}
+
+
+
+// class MessageDetailPage extends StatelessWidget {
+//   final Map arguments;
+//   const MessageDetailPage({super.key,required this.arguments});
+
+  // final Map arguments;
+  // MessageDetailPage({super.key, required this.arguments});
+  // @override
+  // void initState(){
+  //   id = arguments['id'];
+  // }
+
+  // @override
+  // Widget build(BuildContext context) {
+  //   return  Scaffold(
+  //     appBar: AppBar(
+  //       title: Text('消息详情'),
+  //     ),
+  //     body: Center(
+  //       child: Column(
+  //         mainAxisAlignment: MainAxisAlignment.center,
+  //         children: [
+  //           Text('消息详情 id: $id'),
+  //           ElevatedButton(onPressed: (){
               // Navigator.pop(context);
               // showDialog(
               //     barrierDismissible: true, //表示点击灰色背景的时候是否消失弹出框
@@ -86,47 +122,47 @@ class MessageDetailPage extends StatelessWidget {
             //           ],
             //         );
             //       });
-            showModalBottomSheet(
-                  context: context,
-                  builder: (context) {
-                    // ---- 创建Widget用于显示
-                    return SizedBox(
-                      height: 220,
-                      child: Column(
-                        children: <Widget>[
-                          ListTile(
-                            title: const Text("点赞"),
-                            onTap: () {
-                              print("点击了点赞");
-                              Navigator.pop(context);
-                            },
-                          ),
-                          const Divider(),
-                          ListTile(
-                            title: const Text("转发"),
-                            onTap: () {
-                              print("点击了转发");
-                              Navigator.pop(context);
-                            },
-                          ),
-                          const Divider(),
-                          ListTile(
-                            title: const Text("收藏"),
-                            onTap: () {
-                              print("点击了收藏");
-                              Navigator.pop(context);
-                            },
-                          )
-                        ],
-                      ),
-                    );
-                  });
+//             showModalBottomSheet(
+//                   context: context,
+//                   builder: (context) {
+//                     // ---- 创建Widget用于显示
+//                     return SizedBox(
+//                       height: 220,
+//                       child: Column(
+//                         children: <Widget>[
+//                           ListTile(
+//                             title: const Text("点赞"),
+//                             onTap: () {
+//                               print("点击了点赞");
+//                               Navigator.pop(context);
+//                             },
+//                           ),
+//                           const Divider(),
+//                           ListTile(
+//                             title: const Text("转发"),
+//                             onTap: () {
+//                               print("点击了转发");
+//                               Navigator.pop(context);
+//                             },
+//                           ),
+//                           const Divider(),
+//                           ListTile(
+//                             title: const Text("收藏"),
+//                             onTap: () {
+//                               print("点击了收藏");
+//                               Navigator.pop(context);
+//                             },
+//                           )
+//                         ],
+//                       ),
+//                     );
+//                   });
             
-            }, child: Text('返回上一页'))
-          ],
-        )
-      )
+//             }, child: Text('返回上一页'))
+//           ],
+//         )
+//       )
 
-    );
-  }
-}
+//     );
+//   }
+// }

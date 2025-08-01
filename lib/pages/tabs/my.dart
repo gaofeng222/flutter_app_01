@@ -10,6 +10,21 @@ class UserCerterPage extends StatefulWidget {
 class _UserCerterPageState extends State<UserCerterPage> {
   @override
   Widget build(BuildContext context) {
-    return const Center(child: Text('个人中心'));
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.red
+      ),
+      child: Center(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text("个人中心"),
+            ElevatedButton(onPressed: (){
+              Navigator.pushNamed(context, "/login");
+            }, child: Text("跳转到登录页面"))
+          ],
+        ),
+      ),
+    );
   }
 }

@@ -11,11 +11,13 @@ class MessagePage extends StatefulWidget {
 
 class _MessagePageState extends State<MessagePage> {
 
+
+
   @override
   Widget build(BuildContext context) {
     return  Center(child: 
        ElevatedButton(onPressed:(){
-         Navigator.pushNamed(context, "/message-detail");
+         Navigator.pushNamed(context, "/message-detail",arguments: { "id": "456"});
         // Navigator.push(context, MaterialPageRoute(builder: (context) => const MessageDetailPage(id:'123')));
        }, 
        child:  Text("跳转到消息详情"))

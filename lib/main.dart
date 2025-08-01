@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_app_01/pages/Login/index.dart';
 import 'package:flutter_app_01/pages/home_page.dart';
 import 'package:flutter_app_01/pages/msg_deatail_page.dart';
 import 'package:flutter_app_01/pages/tabs/message.dart';
 
+final Map routes = {
+  '/': (context) => const HomePage(),
+  '/login': (context) => const LoginPage(),
+  '/message': (context) => const MessagePage(),
+  '/message-detail': (context,{arguments}) => MessageDetailPage(arguments:arguments),
+};
 void main() =>  runApp(const MyWidget());
 class MyWidget extends StatelessWidget {
   const MyWidget({super.key});
@@ -19,11 +26,23 @@ class MyWidget extends StatelessWidget {
       ),
       // home:HomePage(),
       initialRoute: '/',
-      routes: {
-        '/': (context) => const HomePage(),
-        '/message': (context) => const MessagePage(),
-        '/message-detail': (context) => const MessageDetailPage(id:'456'),
-
+      onGenerateRoute: (RouteSettings settings) {
+        // 统一处理
+        final String? name = settings.name;
+        final Function? pageContentBuilder = routes[name];
+        if (pageContentBuilder != null) {
+          if (settings.arguments != null) {
+            final Route route = MaterialPageRoute(
+                builder: (context) =>
+                    pageContentBuilder(context, arguments: settings.arguments));
+            return route;
+          } else {
+            final Route route = MaterialPageRoute(
+                builder: (context) => pageContentBuilder(context));
+            return route;
+          }
+        }
+        return null;
       },
       );
   }
