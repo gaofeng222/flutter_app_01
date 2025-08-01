@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_app_01/pages/mock/Album.dart';
 import 'package:flutter_app_01/utils/request.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class UserCerterPage extends StatefulWidget {
   const UserCerterPage({super.key});
@@ -23,27 +22,11 @@ class _UserCerterPageState extends State<UserCerterPage> {
     futureAlbum.then((value) => setState(() {
       album = value;
     }));
-
-    _setCounter();
   }
 
 
   int _counter = 0;
 
-  Future<void> _loadCounter() async {
-    final prefs = await SharedPreferences.getInstance();
-    setState(() {
-      _counter = prefs.getInt('counter') ?? 0;
-    });
-  }
-
-
-  Future<void> _setCounter() async {
-    final prefs = await SharedPreferences.getInstance();
-    setState(() {
-      _counter = prefs.getInt('counter') ?? 0;
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
