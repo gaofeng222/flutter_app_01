@@ -65,7 +65,7 @@ final Map<String, Widget > _tabsIcon = {
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
-            label: '商城首页',
+            label: '咸鱼',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.message),

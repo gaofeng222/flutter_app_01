@@ -14,17 +14,32 @@ class _UserCerterPageState extends State<UserCerterPage> {
       decoration: BoxDecoration(
         // color: Colors.red
       ),
-      child: Center(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Text("个人中心"),
-            ElevatedButton(onPressed: (){
-              Navigator.pushNamed(context, "/login");
-            }, child: Text("跳转到登录页面"))
-          ],
-        ),
-      ),
+      child: ListView(
+        children: [
+          ListTile(
+            leading: Icon(Icons.person),
+            title: Text('个人资料'),
+            onTap: () => {
+              Navigator.pushNamed(context, '/profile')
+            },
+          ),
+          ListTile(
+            leading: Icon(Icons.settings),
+            title: Text('设置'),
+          ),
+          ListTile(
+            leading: Icon(Icons.unarchive_rounded),
+            title: Text('TDdesign ui'),
+            onTap: () => {
+              Navigator.pushNamed(context, '/design-td')
+            },
+          ),
+          ListTile(
+            leading: Icon(Icons.logout),
+            title: Text('退出登录'),
+          ),
+        ],
+      )
     );
   }
 }

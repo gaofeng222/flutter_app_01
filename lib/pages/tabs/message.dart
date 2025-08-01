@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_app_01/pages/msg_deatail_page.dart';
+import 'package:flutter_app_01/pages/msg_detail_page.dart';
 
 
 class MessagePage extends StatefulWidget {
