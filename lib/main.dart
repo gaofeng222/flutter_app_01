@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_app_01/pages/container_page.dart';
+// import 'package:flutter_app_01/pages/container_page.dart';
+import 'package:flutter_app_01/pages/image_page.dart';
 
 void main() =>  runApp(const MyWidget());
 class MyWidget extends StatelessWidget {
@@ -10,7 +11,8 @@ class MyWidget extends StatelessWidget {
     return MaterialApp(
       // debugShowCheckedModeBanner:false,
       // title:"个人中心",
-      home: ContainerPage(),
+      // home: ContainerPage(),
+      home:ImagePage()
       );
   }
 }
