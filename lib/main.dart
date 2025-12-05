@@ -1,191 +1,78 @@
-import 'package:english_words/english_words.dart';
 import 'package:flutter/material.dart';
-import "package:provider/provider.dart";
+import 'package:flutter_app_01/pages/detailPage.dart';
+import 'package:get/get_navigation/get_navigation.dart';
 
 void main() =>  runApp(const MyWidget());
-class MyWidget extends StatelessWidget {
-  const MyWidget({super.key});
+
+class MyWidget  extends StatefulWidget {
+  const MyWidget();
+
+  @override
+  State<MyWidget> createState() => _MyWidgetState();
+}
+
+class _MyWidgetState extends State<MyWidget> {
+  
+  TextEditingController _phoneController = TextEditingController();
+  TextEditingController _passwordController = TextEditingController();
+  
+  bool _isShowPass = true;
+
 
   @override
   Widget build(BuildContext context) {
-      return ChangeNotifierProvider(
-        create: (context) => MyModel(),
-        child: MaterialApp(
-          title:"Namer app",
-          home: MyHomePage(),
-        ),
-      );
-  }
-}
-
-class MyModel extends ChangeNotifier { 
-  var current = WordPair.random();
-  void onPressed() {
-    print(" has pressed。。。");
-    current = WordPair.random();
-    notifyListeners();
-  }
-
-  var favorites = <WordPair>[];
-
-  void toggleFavorite() {
-    if (favorites.contains(current)) {
-      favorites.remove(current);
-    } else {
-      favorites.add(current);
-    }
-    notifyListeners();
-  }
-}
-
-
-class MyHomePage extends StatefulWidget {
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-
-  var selectedIndex = 0;
-
-  @override
-  Widget build(BuildContext context) {
-    Widget page;
-    switch (selectedIndex) {
-      case 0:
-        page = GeneratorPage();
-        break;
-      case 1:
-        page = FavoritesPage();
-        break;
-      default:
-        throw UnimplementedError('no widget for $selectedIndex');
-    }
-    return Scaffold(
-      appBar: AppBar(
-        title: Text("Namer App"),
-      ),
-      body: Row(
-        children: [
-          SafeArea(
-            child:  NavigationRail(
-              extended: true,
-              destinations: [
-                NavigationRailDestination(
-                  icon: Icon(Icons.home),
-                  label: Text('Home'),
-                ),
-                NavigationRailDestination(
-                  icon: Icon(Icons.favorite),
-                  label: Text('Favorites'),
-                ),
-              ], 
-              selectedIndex: selectedIndex,
-              onDestinationSelected: (value){
-                print("value: $value");
-                setState(() {
-                  selectedIndex = value;
-                });
-              },
-            ) 
+    // TODO: implement build
+    return MaterialApp(
+      initialRoute: "/",
+      routes: {
+        "/list" : (context) => ListPage(),
+        '/detail': (context) => DetailPage(),
+      },
+      home: Scaffold(
+        body: Container(
+          width: double.infinity,
+          height: double.infinity,
+          alignment: Alignment.center,
+          child: ListPage()
           ),
-          Expanded(
-            child: Container(
-              color: Theme.of(context).colorScheme.primaryContainer,
-              child: page,
-            )
-          )
-        ]
       )
     );
   }
 }
 
-class GeneratorPage extends StatelessWidget {
+class ListPage extends StatefulWidget {
+  const ListPage({ Key? key }) : super(key: key);
+
   @override
-   Widget build(BuildContext context) {
-    var appState = context.watch<MyModel>();
-    var pair = appState.current;
-    return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children : [
-            BigCard(pair: pair),
-            SizedBox(height: 10.0),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ElevatedButton.icon(
-                  onPressed: appState.toggleFavorite,
-                  icon: Icon(appState.favorites.contains(pair) ? Icons.favorite : Icons.favorite_border_outlined),
-                  label: Text("Like"),
-                ),
-                SizedBox(width: 10.0),
-                ElevatedButton(onPressed: appState.onPressed, child: Text("next")),
-              ],
-            )
-          ]
-        ),
-      );
-   }
+  _ListPageState createState() => _ListPageState();
 }
 
-
-
-class BigCard extends StatelessWidget {
-  const BigCard({
-    super.key,
-    required this.pair,
-  });
-
-  final WordPair pair;
-
+class _ListPageState extends State<ListPage> {
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final style = theme.textTheme.displayMedium!.copyWith(
-      color: theme.colorScheme.onPrimary,
-      fontSize: 50.0,
-      fontWeight: FontWeight.bold,
-      letterSpacing: 1.0
-    );
-    return Card(
-      color: theme.colorScheme.primaryContainer,
-      child: Padding(
-        padding: const EdgeInsets.all(20.0),
-        child: Text(pair.asPascalCase, style: style),
+    return Scaffold(
+      appBar: AppBar(
+         title: const Text('列表页'),
       ),
-    );
-  }
-}
-
-
-class FavoritesPage extends StatelessWidget {
-  const FavoritesPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    var appState = context.watch<MyModel>();
-    if (appState.favorites.isEmpty) {
-      return Center(
-        child: Text('No favorites yet.'),
-      );
-    }
-    return ListView(
-      children: [
-        Padding(
-          padding: const EdgeInsets.all(20.0),
-          child: Text('You have '
-              '${appState.favorites.length} favorites:'),
-        ),
-        for (var pair in appState.favorites)
-          ListTile(
-            leading: Icon(Icons.favorite),
-            title: Text(pair.asPascalCase),
+      body: ListView.builder(
+        itemCount: 100,
+        itemBuilder: (BuildContext context, int index) {
+          return GestureDetector(
+            onTap: (){
+               print("点击了第 $index 条数据");
+              //  Navigator.push(context, MaterialPageRoute(builder: (context) => DetailPage(index:index)));
+              Navigator.pushNamed(context, '/detail',arguments: {"id":index});
+            },
+            child: Container(
+             color: Colors.blue,
+             height: 100,
+             alignment: Alignment.center,
+             margin: EdgeInsets.only(top: 20),
+             child: Text('第 $index 条数据',style: TextStyle(color: Colors.white),),
           )
-      ],
+          );
+        },
+      ),
     );
   }
 }
