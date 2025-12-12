@@ -55,14 +55,21 @@ class _MainPageState extends State<MainPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('商城首页'), centerTitle: true),
+      appBar: AppBar(
+        title: Text(
+          '商城首页',
+          style: TextStyle(fontSize: 16, color: Colors.white),
+        ),
+        centerTitle: true,
+        backgroundColor: Colors.black,
+      ),
       body: IndexedStack(index: _currentIndex, children: _getTabbarPage()),
       bottomNavigationBar: BottomNavigationBar(
         onTap: (value) => setState(() => _currentIndex = value),
         currentIndex: _currentIndex,
         items: _getTabbarWidget(),
         showUnselectedLabels: true,
-        unselectedItemColor: Colors.black,
+        unselectedItemColor: const Color.fromARGB(255, 141, 141, 141),
         showSelectedLabels: true,
         selectedItemColor: Colors.black,
         type: BottomNavigationBarType.fixed,
