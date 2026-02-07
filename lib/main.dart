@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_app_01/router/index.dart';
 
 void main() => runApp(const MyWidget());
 
@@ -8,6 +7,27 @@ class MyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return getRoutes();
+    return MaterialApp(
+      home: Scaffold(
+        backgroundColor: Colors.white,
+        appBar: AppBar(
+          title: Text(
+            '上传文件',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+          centerTitle: true,
+          leading: IconButton(
+            icon: Icon(Icons.arrow_back_ios),
+            onPressed: () {},
+          ),
+        ),
+        body: Center(
+          child: Text(
+            '这是一个上传文件的界面',
+            style: TextStyle(fontSize: 16, color: Colors.black),
+          ),
+        ),
+      ),
+    );
   }
 }
