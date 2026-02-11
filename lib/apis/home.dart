@@ -1,9 +1,9 @@
 // 封装一个api，返回业务需要的数据
 
 import 'package:flutter_app_01/models/category.dart';
-import 'package:flutter_app_01/models/hotPreference.dart';
+import 'package:flutter_app_01/models/hot_preference.dart';
 import 'package:flutter_app_01/models/slider.dart';
-import 'package:flutter_app_01/utils/globalData.dart';
+import 'package:flutter_app_01/utils/global_data.dart';
 import 'package:flutter_app_01/utils/request.dart';
 
 Future<List<BannerItem>> getBannerLists() async {

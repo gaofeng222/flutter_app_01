@@ -6,7 +6,7 @@ import 'package:flutter_app_01/components/home/slider.dart';
 import 'package:flutter_app_01/components/home/suggestion.dart';
 import 'package:flutter_app_01/components/home/category.dart';
 import 'package:flutter_app_01/models/category.dart';
-import 'package:flutter_app_01/models/hotPreference.dart';
+import 'package:flutter_app_01/models/hot_preference.dart';
 import 'package:flutter_app_01/models/slider.dart';
 import 'package:flutter_app_01/models/slider.dart';
 

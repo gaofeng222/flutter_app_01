@@ -17,8 +17,7 @@
 // }
 
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_app_01/utils/globalData.dart';
+import 'package:flutter_app_01/utils/global_data.dart';
 
 class DioHttp {
   final _dio = Dio();
@@ -28,7 +27,6 @@ class DioHttp {
       ..connectTimeout =
           Duration(seconds: 5) //5s
       ..receiveTimeout = Duration(seconds: 5); //5s
-
     _addInterceptors();
   }
 

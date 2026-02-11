@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_app_01/models/hotPreference.dart';
+import 'package:flutter_app_01/models/hot_preference.dart';
 
 class Hot extends StatefulWidget {
   final HotPreferenceResult resultLists;
